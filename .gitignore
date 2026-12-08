@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables (passwords, API keys)
+.env
+
+# Logs
+log.txt
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+build/
+
+# Editor settings
+.vscode/
+.idea/
+
+# # package
+# package-lock.json
