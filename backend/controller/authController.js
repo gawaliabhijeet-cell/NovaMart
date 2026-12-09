@@ -1,4 +1,8 @@
 const User = require('../model/User')
+const bcrypt = require('bcryptjs')
+const jwt = require('jsonwebtoken')
+const sendEmail = require('../utils/sendEmail')
+
 
 const generateToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET, {
