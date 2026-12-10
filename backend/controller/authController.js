@@ -18,10 +18,6 @@ const registerUser = async (req, res) => {
         if(existingUser){
             return res.status(400).json({ message: "User already exists" });
         }
-        // Todo: Hash the password before saving (you can use bcrypt or any other hashing library)
-    // Todo: Implement jwt token generation for user authentication after registration
-    // Todo: OTP sending and verification for email confirmation (you can use nodemailer or any other email service)
-    // Todo: welcome email
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
@@ -73,12 +69,21 @@ const loginUser = async (req, res) => {
 }
 
 // get all users
+
+// Get all users
 const getUsers = async (req, res) => {
     try {
-        const users = await User.find({}).select('-password'); // Exclude password field
-        res.status(200).json(users);
+        const users = await User.find({}).select('-password');
+
+        return res.status(200).json(users);
+
     } catch (error) {
-        res.status(500).json({ message: "Error fetching users", error });
-    }   
-}
+        return res.status(500).json({
+            message: "Error fetching users",
+            error: error.message
+        });
+    }
+};
+
+
 module.exports = { registerUser, loginUser, getUsers }
