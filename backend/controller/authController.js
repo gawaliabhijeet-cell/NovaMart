@@ -52,4 +52,33 @@ const registerUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser }
+// login user
+const loginUser = async (req, res) => {
+    const { email, password } = req.body;
+    try {
+        const user = await User.find({ email }); 
+        if(user && (await bcrypt.compare(password, user.password))) {
+            res.status(200).json({
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                token: generateToken(user._id)
+            });
+        } else {
+            res.status(401).json({ message: "Invalid email or password" });
+        }
+    } catch (error) {
+        res.status(500).json({ message: "Error logging in", error });
+    }
+}
+
+// get all users
+const getUsers = async (req, res) => {
+    try {
+        const users = await User.find({}).select('-password'); // Exclude password field
+        res.status(200).json(users);
+    } catch (error) {
+        res.status(500).json({ message: "Error fetching users", error });
+    }   
+}
+module.exports = { registerUser, loginUser, getUsers }
