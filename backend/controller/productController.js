@@ -30,7 +30,7 @@ const createProduct = async (req, res) => {
 
     if (req.file) {
       const result = await cloudinary.uploader.upload(req.file.path);
-      console.log("Cloudinary upload result:", result);
+      // console.log("Cloudinary upload result:", result);
       imageUrl = result.secure_url;
     }
 

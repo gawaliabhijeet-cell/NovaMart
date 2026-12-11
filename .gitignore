@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+uploads/
 
 # Environment variables (passwords, API keys)
 .env
@@ -21,5 +22,3 @@ build/
 .vscode/
 .idea/
 
-# # package
-# package-lock.json

@@ -19,5 +19,4 @@ router.post("/login", loginUser);
 
 // Get all users (Admin only)
 router.get("/users", protect, admin, getUsers);
-
 module.exports = router;
