@@ -8,7 +8,7 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/authRoutes");
-
+const productRoutes = require("./routes/productRoutes")
 
 
 dotenv.config();
@@ -24,6 +24,11 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", userRoutes);    
+app.use("/api/products", productRoutes);
+// app.use("/api/orders", orderRoutes);
+// app.use("/api/payments", paymentRoutes);
+// app.use("/api/analytics", analyticsRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {              
