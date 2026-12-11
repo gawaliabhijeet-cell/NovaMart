@@ -36,6 +36,7 @@ const registerUser = async (req, res) => {
                 _id: Newuser._id,
                 name: Newuser.name,
                 email: Newuser.email,
+                role: Newuser.role,
                 token: generateToken(Newuser._id),
                 message: "User registered successfully. Please check your email for verification."
                  });
@@ -52,12 +53,13 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
     const { email, password } = req.body;
     try {
-        const user = await User.find({ email }); 
+        const user = await User.findOne({ email }); 
         if(user && (await bcrypt.compare(password, user.password))) {
             res.status(200).json({
                 _id: user._id,
                 name: user.name,
                 email: user.email,
+                role: user.role,
                 token: generateToken(user._id)
             });
         } else {
