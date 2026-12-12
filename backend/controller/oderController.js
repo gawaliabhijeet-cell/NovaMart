@@ -1,44 +1,50 @@
 const Order = require('../model/Order');
 const sendEmail = require('../utils/sendEmail');
 
-// create a new order
 const createOrder = async (req, res) => {
   try {
     const { items, totalAmount, address, paymentId } = req.body;
-    if (items && items.length === 0) {
-      return res.status(400).json({ message: 'No order items' });
-    } else {
-      const order = new Order({
-        userId: req.user._id,
-        items,
-        totalAmount,
-        address,
-        paymentId
-      });
-      const createdOrder = await order.save();
 
-      // Send Order Confirmation Email
-      const message = `
-        <h2>Order Confirmation</h2>
-        <p>Hello ${req.user.name},</p>
-        <p>Your order has been successfully placed! Order ID: <strong>${createdOrder._id}</strong></p>
-        <p>Total Amount Paid: $${totalAmount.toFixed(2)}</p>
-        <p>It will be shipped to: ${address.street}, ${address.city}</p>
-        <p>Thank you for shopping with ShopNest!</p>
-      `;
-
-      await sendEmail({
-        email: req.user.email,
-        subject: 'Novamart - Order Confirmation',
-        message
-      });
-
-      res.status(201).json(createdOrder);
+    if (!items || items.length === 0) {
+      return res.status(400).json({ message: "No order items" });
     }
+
+    const order = new Order({
+      userId: req.user._id,
+      items,
+      totalAmount,
+      address,
+      paymentId,
+    });
+    const createdOrder = await order.save();
+
+    const html = `
+      <h2>Order Confirmation</h2>
+      <p>Hello ${req.user.name},</p>
+      <p>Your order has been placed! Order ID: <strong>${createdOrder._id}</strong></p>
+      <p>Total Amount Paid: $${Number(totalAmount).toFixed(2)}</p>
+      <p>It will be shipped to: ${address.street}, ${address.city}</p>
+      <p>Thank you for shopping with Novamart!</p>
+    `;
+
+    // Email failure must not fail the order
+    try {
+      await sendEmail(
+        req.user.email,
+        "Novamart - Order Confirmation",
+        `Your order ${createdOrder._id} has been placed.`,
+        html
+      );
+    } catch (e) {
+      console.error("Order email failed:", e.message);
+    }
+
+    res.status(201).json(createdOrder);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
+
 
 const getMyOrders = async (req, res) => {
   try {
