@@ -9,7 +9,7 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes")
-
+const orderRoutes = require("./routes/oderRoutes")
 
 dotenv.config();
 connectDB();
@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", userRoutes);    
 app.use("/api/products", productRoutes);
-// app.use("/api/orders", orderRoutes);
+app.use("/api/orders", orderRoutes);
 // app.use("/api/payments", paymentRoutes);
 // app.use("/api/analytics", analyticsRoutes);
 
