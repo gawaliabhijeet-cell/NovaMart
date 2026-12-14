@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  --color-navy: #17233B;
+  --color-gold: #F5B400;
+  --color-page: #F8FAFC;
+  --color-muted: #64748B;
+  --color-sale: #DC2626;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-muted;
+  }
+}

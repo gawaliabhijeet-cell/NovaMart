@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bagFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE36A"/>
+      <stop offset="0.48" stop-color="#FFC928"/>
+      <stop offset="1" stop-color="#F29B00"/>
+    </linearGradient>
+    <linearGradient id="bagSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E78B00"/>
+      <stop offset="1" stop-color="#A95000"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1A8"/>
+      <stop offset="1" stop-color="#E99A00"/>
+    </linearGradient>
+    <linearGradient id="nova" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243B68"/>
+      <stop offset="1" stop-color="#101B36"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#15213B" flood-opacity=".20"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <!-- transparent canvas; all artwork is vector and editable -->
+  <ellipse cx="600" cy="570" rx="235" ry="28" fill="#17233B" opacity=".12" filter="url(#soft)"/>
+
+  <!-- 3D shopping-bag handle -->
+  <path d="M438 274 V218 C438 135 499 83 575 83 H625 C701 83 762 135 762 218 V274"
+        fill="none" stroke="#17233B" stroke-width="25" stroke-linecap="round"/>
+  <path d="M449 267 V220 C449 147 505 96 577 96 H623 C695 96 751 147 751 220 V267"
+        fill="none" stroke="url(#handle)" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- bag side / depth -->
+  <g filter="url(#shadow)">
+    <path d="M390 258 L810 258 L866 563 L809 614 L335 614 Z" fill="url(#bagSide)"/>
+    <path d="M390 258 L810 258 L866 563 L390 563 Z" fill="url(#bagFront)"/>
+    <path d="M810 258 L866 563 L809 614 L790 563 Z" fill="#C66B00" opacity=".72"/>
+    <path d="M390 258 L810 258 L790 563 L370 563 Z" fill="url(#bagFront)"/>
+    <path d="M408 278 H792" stroke="#FFF4C7" stroke-width="8" opacity=".62" stroke-linecap="round"/>
+    <path d="M390 258 L810 258" stroke="#17233B" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- stylized N monogram -->
+  <path d="M488 454 V350 L600 456 V350" fill="none" stroke="#17233B" stroke-width="31"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M488 350 L600 456" stroke="#FFF8DD" stroke-width="8" opacity=".9" stroke-linecap="round"/>
+  <path d="M600 350 V456" stroke="#17233B" stroke-width="31" stroke-linecap="round"/>
+  <path d="M600 350 V456" stroke="#41577F" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+
+  <!-- sparkle -->
+  <path d="M700 334 C706 360 715 369 741 376 C715 383 706 392 700 418 C694 392 685 383 659 376 C685 369 694 360 700 334Z"
+        fill="#FFF9E8"/>
+  <circle cx="735" cy="445" r="8" fill="#17233B" opacity=".55"/>
+
+  <!-- wordmark -->
+  <text x="600" y="735" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800"
+        letter-spacing="-5" fill="url(#nova)">Nova<tspan fill="#F2A900">mart</tspan></text>
+  <path d="M430 774 H770" stroke="#D8A52B" stroke-width="4" stroke-linecap="round"/>
+  <text x="600" y="824" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600"
+        letter-spacing="9" fill="#53617A">SHOP SMART. LIVE BETTER.</text>
+</svg>
