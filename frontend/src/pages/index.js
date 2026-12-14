@@ -1,3 +1,4 @@
+
 import About from "./About";
 import Cart from "./Cart";
 import Checkout from "./Checkout";
@@ -11,7 +12,7 @@ import Register from "./Register";
 import ReturnPolicy from "./ReturnPolicy";
 import Shop from "./Shop";
 
-export default {
+export {
   About,
   Cart,
   Checkout,

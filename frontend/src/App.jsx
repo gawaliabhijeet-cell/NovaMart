@@ -1,15 +1,38 @@
-import React from 'react'
-import { Navbar, Footer, ProductCard } from './components/index'
-import { AddProduct, AdminDashboard, AdminOrders, AdminProducts, AdminUser, EditProduct } from './admin/index'
+
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import { Navbar, Footer } from "./components/index";
 
 import {
-  About, Cart, Checkout, Disclaimer, Home, Login, OrderSuccess, ProductDetail, Profile, Register, ReturnPolicy, Shop,
-} from './pages/index'
+  AddProduct,
+  AdminDashboard,
+  AdminOrders,
+  AdminProducts,
+  AdminUser,
+  EditProduct
+} from "./admin/index";
+
+import {
+  About,
+  Cart,
+  Checkout,
+  Disclaimer,
+  Home,
+  Login,
+  OrderSuccess,
+  ProductDetail,
+  Profile,
+  Register,
+  ReturnPolicy,
+  Shop
+} from "./pages/index";
 
 function App() {
   return (
     <Router>
       <Navbar />
+
       <div className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -24,14 +47,16 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/return" element={<ReturnPolicy />} />
-          {/* <Route path="/admin" element={<AdminDashboard />} />
+
+          <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/add-product" element={<AddProduct />} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/edit-product/:id" element={<EditProduct />} />
           <Route path="/admin/orders" element={<AdminOrders />} />
-          <Route path="/admin/users" element={<AdminUsers />} /> */}
+          <Route path="/admin/users" element={<AdminUser />} />
         </Routes>
       </div>
+
       <Footer />
     </Router>
   );
