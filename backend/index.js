@@ -11,6 +11,7 @@ const userRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes")
 const orderRoutes = require("./routes/oderRoutes")
 const paymentRoutes = require("./routes/paymentRoutes")
+const analyticsRoutes = require("./routes/analyticsRoutes")
 
 dotenv.config();
 connectDB();
@@ -28,7 +29,7 @@ app.use("/api/auth", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/payments", paymentRoutes);
-// app.use("/api/analytics", analyticsRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 
 const PORT = process.env.PORT || 5000;
