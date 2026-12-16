@@ -1,9 +1,8 @@
-
 import AddProduct from "./AddProduct";
 import AdminDashboard from "./AdminDashboard";
 import AdminOrders from "./AdminOrders";
 import AdminProducts from "./AdminProducts";
-import AdminUser from "./AdminUser";
+import AdminUsers from "./AdminUsers";
 import EditProduct from "./EditProduct";
 
 export {
@@ -11,6 +10,6 @@ export {
   AdminDashboard,
   AdminOrders,
   AdminProducts,
-  AdminUser,
-  EditProduct
+  AdminUsers,
+  EditProduct,
 };

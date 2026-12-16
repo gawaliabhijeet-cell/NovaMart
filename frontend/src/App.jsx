@@ -9,7 +9,7 @@ import {
   AdminDashboard,
   AdminOrders,
   AdminProducts,
-  AdminUser,
+  AdminUsers,
   EditProduct
 } from "./admin/index";
 
@@ -53,7 +53,7 @@ function App() {
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/edit-product/:id" element={<EditProduct />} />
           <Route path="/admin/orders" element={<AdminOrders />} />
-          <Route path="/admin/users" element={<AdminUser />} />
+          <Route path="/admin/users" element={<AdminUsers />} />
         </Routes>
       </div>
 
