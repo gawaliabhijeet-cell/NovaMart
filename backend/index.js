@@ -5,6 +5,7 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/authRoutes");
@@ -17,6 +18,7 @@ dotenv.config();
 connectDB();
 
 const app = express();
+app.use("/uploads", require("express").static(path.join(__dirname, "uploads")));
 app.use(cors());
 app.use(express.json());    
 app.use(express.urlencoded({ extended: true }));            
