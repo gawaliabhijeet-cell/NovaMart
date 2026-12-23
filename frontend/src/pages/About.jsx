@@ -2,12 +2,12 @@ import React from 'react';
 
 const links = [
   { label: '🌐 Website', href: 'https://theshivanshvasu.com', primary: true },
-  { label: '📺 YouTube', href: 'https://youtube.com/@shivanshvasu' },
-  { label: '📸 Instagram', href: 'https://instagram.com/theshivanshvasuofficial' },
-  { label: '💼 LinkedIn', href: 'https://www.linkedin.com/in/theshivanshvasu' },
+
+  { label: '📸 Instagram', href: 'https://www.instagram.com/abhijeet_gawali_33/' },
+  { label: '💼 LinkedIn', href: 'https://www.linkedin.com/in/abhijeet-gawali/' },
   { label: '✖️ X (Twitter)', href: 'https://x.com/theshivanshvasu' },
-  { label: '💬 WhatsApp', href: 'https://whatsapp.com/channel/0029VbAWGE5ICVfcjjKTAS0B' },
-  { label: '🔗 Linktree', href: 'https://linktr.ee/shivanshvasu' },
+  { label: '💬 Discord', href: 'https://discord.com/channels/@me' },
+  { label: '🔗 Leetcode', href: 'https://leetcode.com/u/AbhijeetGawali/' },
 ];
 
 const About = () => {
@@ -22,7 +22,7 @@ const About = () => {
 
         <h2 className="mb-2 text-4xl font-bold text-navy">About Me</h2>
         <h3 className="mb-4 text-xl font-semibold text-navy/80">
-          Shivansh Vasu (@theshivanshvasu)
+          Abhijeet Gawali 
         </h3>
 
         <p className="mx-auto mb-8 max-w-xl text-lg leading-8 text-muted">
