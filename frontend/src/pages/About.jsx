@@ -1,7 +1,7 @@
 import React from 'react';
 
 const links = [
-  { label: '🌐 Website', href: 'https://theshivanshvasu.com', primary: true },
+  { label: '🌐 Github', href: 'https://github.com/gawaliabhijeet-cell', primary: true },
 
   { label: '📸 Instagram', href: 'https://www.instagram.com/abhijeet_gawali_33/' },
   { label: '💼 LinkedIn', href: 'https://www.linkedin.com/in/abhijeet-gawali/' },
@@ -16,7 +16,7 @@ const About = () => {
       <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg sm:p-10">
         <img
           src="/dp.jpg"
-          alt="@theshivanshvasu"
+          alt="@gawaliabhijeet-cell"
           className="mx-auto mb-5 h-44 w-44 rounded-full border-4 border-gold object-cover shadow-lg"
         />
 
