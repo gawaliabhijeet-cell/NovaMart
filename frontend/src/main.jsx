@@ -6,8 +6,6 @@ import { store } from './redux/store';
 import { AuthProvider } from './context/AuthContext';
 import  "../src/index.css"
 
-// import './styles/global.css';
-
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <Provider store={store}>
