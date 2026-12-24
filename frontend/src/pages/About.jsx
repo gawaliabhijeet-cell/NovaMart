@@ -15,10 +15,11 @@ const About = () => {
     <div className="px-4 py-10">
       <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg sm:p-10">
         <img
-          src="/dp.jpg"
+          src="https://avatars.githubusercontent.com/u/262141904?v=4"
           alt="@gawaliabhijeet-cell"
           className="mx-auto mb-5 h-44 w-44 rounded-full border-4 border-gold object-cover shadow-lg"
         />
+
 
         <h2 className="mb-2 text-4xl font-bold text-navy">About Me</h2>
         <h3 className="mb-4 text-xl font-semibold text-navy/80">
